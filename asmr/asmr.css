@@ -164,20 +164,51 @@ a:focus-visible,
   gap: 12px;
 }
 
+.asmr-ico {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.asmr-ico-plus {
+  width: 9px;
+  height: 9px;
+  stroke-width: 1.75;
+  stroke-linecap: square;
+  transform: translateY(-0.75px);
+}
+
 .asmr-brand {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   font-family: var(--mono);
   font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: 0.06em;
   color: #ffffff;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 8px 14px;
+  padding: 9px 14px;
   text-shadow: 0 0 14px rgba(167, 139, 250, 0.35);
   box-shadow: 0 0 16px rgba(167, 139, 250, 0.08);
+}
+
+.asmr-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5px;
+  line-height: 1;
+  letter-spacing: 0;
 }
 
 .asmr-brand:hover {
@@ -190,15 +221,17 @@ a:focus-visible,
 .asmr-back-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 7px;
   font-family: var(--mono);
   font-size: 0.8rem;
+  line-height: 1;
   letter-spacing: 0.1em;
   color: var(--sec);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 7px 13px;
+  padding: 9px 13px;
 }
 
 .asmr-back-link:hover {
@@ -966,16 +999,51 @@ a:focus-visible,
   color: var(--muted);
 }
 
+.asmr-shortcut-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.asmr-shortcut-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.asmr-shortcut-lbl {
+  margin-left: 2px;
+  line-height: 1;
+}
+
 .asmr-shortcuts-strip kbd {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
   font-family: var(--mono);
   font-size: 0.66rem;
+  line-height: 1;
   color: var(--sec);
   background: #09090c;
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 1px 5px;
-  margin-right: 3px;
+  padding: 0 5px;
+}
+
+.asmr-shortcuts-strip kbd.asmr-kbd-ico {
+  padding: 0;
+  width: 22px;
+}
+
+.asmr-shortcuts-strip kbd .asmr-ico {
+  width: 10px;
+  height: 10px;
+  stroke-width: 1.45;
 }
 
 /* === Filter Command Bar === */
@@ -1301,6 +1369,10 @@ a:focus-visible,
 }
 
 .asmr-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
   color: var(--sec);
 }
 
