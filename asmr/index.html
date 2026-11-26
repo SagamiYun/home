@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Kyo の ASMR | @SagamiYun // ΦΩΝΗ</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="author" content="Kit Kyo">
+  <meta name="description" content="Kit Kyo の ASMR — 16 bilingual voice clips & multi-tweet chains with real-time Web Audio spectrum and interactive 2D pointer fields.">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kit Kyo の ASMR | @SagamiYun // ΦΩΝΗ">
+  <meta property="og:description" content="16 bilingual voice clips & multi-tweet chains with real-time Web Audio spectrum and interactive 2D pointer fields.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kit Kyo の ASMR | @SagamiYun // ΦΩΝΗ">
+  <meta name="twitter:description" content="16 bilingual voice clips & multi-tweet chains with real-time Web Audio spectrum and interactive 2D pointer fields.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/asmr/asmr.css">
+  <script src="/asmr/asmr.js" defer></script>
+</head>
+<body>
+  <div class="asmr-shell">
+    <!-- Standalone Portal-Native Header -->
+    <header class="asmr-header">
+      <div class="asmr-header-row">
+        <a class="asmr-brand" href="/asmr/" aria-current="page">[+] Kit Kyo // ΦΩΝΗ</a>
+        <a class="asmr-back-link" href="/">← // INDEX</a>
+      </div>
+      <div class="asmr-header-divider" aria-hidden="true"></div>
+    </header>
+
+    <main id="main" class="asmr-main">
+      <section
+        class="asmr-app"
+        id="asmr-app"
+        data-tracks-url="/asmr/tracks.json"
+        data-audio-base-url=""
+        data-author="Kit Kyo"
+      >
+        <header class="asmr-hero">
+          <div class="asmr-hero-top">
+            <div class="asmr-title-group">
+              <p class="asmr-kicker">// ΦΩΝΗ :: VOICE ARCHIVE · /ASMR/</p>
+              <h1 class="asmr-heading">Kit Kyo の ASMR</h1>
+            </div>
+
+            <div class="asmr-field-controls" role="group" aria-label="Interactive canvas field mode">
+              <button type="button" class="asmr-chip-btn is-active" id="asmr-field-wave" data-field="wave-lines" aria-pressed="true">
+                <span class="asmr-chip-num">07</span> WAVE LINES
+              </button>
+              <button type="button" class="asmr-chip-btn" id="asmr-field-constellation" data-field="constellation" aria-pressed="false">
+                <span class="asmr-chip-num">01</span> CONSTELLATION
+              </button>
+            </div>
+          </div>
+
+          <div class="asmr-meta-pills" aria-label="Archive metadata">
+            <span class="asmr-meta-chip">VOICE <strong>Myself (IVC)</strong></span>
+            <span class="asmr-meta-chip">MODEL <strong>eleven_v4_turbo</strong></span>
+            <span class="asmr-meta-chip">CLIPS <strong id="asmr-meta-count">16</strong></span>
+            <span class="asmr-meta-chip">LANG <strong>EN / ZH</strong></span>
+            <span class="asmr-meta-chip">TOTAL <strong id="asmr-meta-duration">4:05</strong></span>
+          </div>
+        </header>
+
+        <!-- Now Playing Deck with 2D Pointer Field + Web Audio Analyser -->
+        <section class="asmr-deck" id="asmr-deck" aria-label="Now Playing Deck" data-register="angry">
+          <div class="asmr-stage" id="asmr-stage">
+            <canvas id="asmr-field-canvas" class="asmr-field-canvas" aria-hidden="true"></canvas>
+            <div class="asmr-ghost" id="asmr-ghost" aria-hidden="true"></div>
+            <div class="asmr-stage-vignette" aria-hidden="true"></div>
+
+            <div class="asmr-stage-hud">
+              <div class="asmr-hud-row">
+                <div class="asmr-now-badges">
+                  <span class="asmr-status-dot" id="asmr-status-dot" aria-hidden="true"></span>
+                  <span class="asmr-status-text" id="asmr-status-text">READY</span>
+                  <span class="asmr-sep">::</span>
+                  <span class="asmr-track-counter" id="asmr-track-counter">01 / 16</span>
+                  <span class="asmr-badge asmr-badge-reg" id="asmr-now-register" data-reg="angry">ANGRY</span>
+                  <span class="asmr-badge asmr-badge-lang" id="asmr-now-lang">EN</span>
+                  <span class="asmr-badge asmr-badge-thread is-hidden" id="asmr-now-thread">THREAD · 3 TWEETS</span>
+                </div>
+
+                <div class="asmr-pointer-hud" id="asmr-pointer-hud" title="Move cursor across the deck to fold the field; idle 2.5s activates Lissajous ghost orbit">
+                  <span class="asmr-pointer-dot" aria-hidden="true"></span>
+                  <span id="asmr-pointer-state">GHOST ORBIT</span>
+                </div>
+              </div>
+
+              <div class="asmr-quote-box" id="asmr-quote-box">
+                <div class="asmr-chain-head is-hidden" id="asmr-chain-head">
+                  <span class="asmr-chain-title" id="asmr-chain-title"></span>
+                  <span class="asmr-chain-arc" id="asmr-chain-arc"></span>
+                </div>
+                <div class="asmr-quote-scroll" id="asmr-quote-scroll" tabindex="0" aria-label="Clip transcript">
+                  <p class="asmr-quote-text" id="asmr-now-text">Loading voice manifest...</p>
+                </div>
+                <div class="asmr-quote-meta">
+                  <span class="asmr-clip-id" id="asmr-now-id">—</span>
+                  <a class="asmr-x-link" id="asmr-now-url" href="https://x.com/Kit_KyoD" target="_blank" rel="noopener noreferrer">
+                    ↗ SOURCE ON X
+                  </a>
+                </div>
+              </div>
+
+              <div class="asmr-spectrum-wrap">
+                <canvas id="asmr-spectrum-canvas" class="asmr-spectrum-canvas" aria-hidden="true"></canvas>
+                <div class="asmr-spectrum-label">
+                  <span>ANALYSER :: FFT-128</span>
+                  <span id="asmr-rms-readout">ENV 0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="asmr-controls-panel">
+            <div class="asmr-seek-row">
+              <span class="asmr-time" id="asmr-time-current">0:00</span>
+              <div class="asmr-seek-track" id="asmr-seek-track">
+                <input
+                  type="range"
+                  id="asmr-seek"
+                  class="asmr-seek-input"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  value="0"
+                  aria-label="Seek audio position"
+                >
+                <div class="asmr-seek-fill" id="asmr-seek-fill"></div>
+              </div>
+              <span class="asmr-time" id="asmr-time-total">0:00</span>
+            </div>
+
+            <div class="asmr-transport-bar">
+              <div class="asmr-transport-primary">
+                <button type="button" class="asmr-btn" id="asmr-prev" aria-label="Previous clip" title="Previous clip (Shift+←)">
+                  <span aria-hidden="true">|&lt;</span>
+                  <span class="asmr-btn-label">PREV</span>
+                </button>
+
+                <button type="button" class="asmr-btn asmr-btn-play" id="asmr-play" aria-label="Play or pause" title="Play / Pause (Space)">
+                  <span class="asmr-play-icon" id="asmr-play-icon" aria-hidden="true">▶</span>
+                  <span id="asmr-play-text">PLAY</span>
+                </button>
+
+                <button type="button" class="asmr-btn" id="asmr-next" aria-label="Next clip" title="Next clip (Shift+→)">
+                  <span class="asmr-btn-label">NEXT</span>
+                  <span aria-hidden="true">&gt;|</span>
+                </button>
+              </div>
+
+              <div class="asmr-transport-secondary">
+                <button type="button" class="asmr-btn asmr-btn-compact" id="asmr-mode" aria-label="Playback mode" title="Toggle Sequential / Repeat One / Shuffle">
+                  MODE: <strong id="asmr-mode-label">SEQ</strong>
+                </button>
+
+                <button type="button" class="asmr-btn asmr-btn-compact" id="asmr-rate" aria-label="Playback speed" title="Cycle playback speed (0.85x / 1.0x / 1.15x)">
+                  RATE: <strong id="asmr-rate-label">1.0x</strong>
+                </button>
+
+                <div class="asmr-volume-group">
+                  <button type="button" class="asmr-btn asmr-btn-compact" id="asmr-mute" aria-label="Mute or unmute" title="Mute (M)">
+                    <span id="asmr-mute-label">VOL</span>
+                  </button>
+                  <input
+                    type="range"
+                    id="asmr-volume"
+                    class="asmr-volume-input"
+                    min="0"
+                    max="1"
+                    step="0.02"
+                    value="0.90"
+                    aria-label="Volume"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="asmr-shortcuts-strip" aria-label="Keyboard shortcuts">
+              <span><kbd>SPACE</kbd> play/pause</span>
+              <span><kbd>←</kbd>/<kbd>→</kbd> ±5s</span>
+              <span><kbd>SHIFT</kbd>+<kbd>←</kbd>/<kbd>→</kbd> prev/next</span>
+              <span><kbd>M</kbd> mute</span>
+              <span><kbd>F</kbd> switch field</span>
+            </div>
+          </div>
+
+          <audio id="asmr-audio" preload="metadata" crossorigin="anonymous"></audio>
+        </section>
+
+        <!-- Register & Language Filter Command Bar -->
+        <section class="asmr-filters" aria-label="Filter voice clips">
+          <div class="asmr-filter-cmd">
+            <span class="asmr-cmd-prompt">&gt;</span>
+            <code id="asmr-filter-readout">filter --register=all --lang=all :: 16/16 clips</code>
+          </div>
+
+          <div class="asmr-filter-groups">
+            <div class="asmr-filter-group" role="group" aria-label="Register filter">
+              <span class="asmr-filter-caption">REG</span>
+              <button type="button" class="asmr-filter-btn is-active" data-filter-reg="all" aria-pressed="true">ALL <span class="asmr-count" data-count-reg="all">(16)</span></button>
+              <button type="button" class="asmr-filter-btn" data-filter-reg="angry" aria-pressed="false">ANGRY <span class="asmr-count" data-count-reg="angry">(6)</span></button>
+              <button type="button" class="asmr-filter-btn" data-filter-reg="tease" aria-pressed="false">TEASE <span class="asmr-count" data-count-reg="tease">(4)</span></button>
+              <button type="button" class="asmr-filter-btn" data-filter-reg="joy" aria-pressed="false">JOY <span class="asmr-count" data-count-reg="joy">(3)</span></button>
+              <button type="button" class="asmr-filter-btn" data-filter-reg="chain" aria-pressed="false">CHAIN <span class="asmr-count" data-count-reg="chain">(3)</span></button>
+            </div>
+
+            <div class="asmr-filter-group" role="group" aria-label="Language filter">
+              <span class="asmr-filter-caption">LANG</span>
+              <button type="button" class="asmr-filter-btn is-active" data-filter-lang="all" aria-pressed="true">ALL</button>
+              <button type="button" class="asmr-filter-btn" data-filter-lang="en" aria-pressed="false">EN</button>
+              <button type="button" class="asmr-filter-btn" data-filter-lang="zh" aria-pressed="false">ZH</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tracklist Matrix -->
+        <section class="asmr-tracklist-section" aria-label="Tracklist Matrix">
+          <div class="asmr-section-head">
+            <h2 class="asmr-section-title">// TRACKLIST MATRIX</h2>
+            <span class="asmr-section-sub" id="asmr-visible-summary">16 CLIPS LOADED</span>
+          </div>
+
+          <ol class="asmr-tracklist" id="asmr-tracklist" aria-live="polite">
+            <li class="asmr-track-placeholder">Initializing voice archive...</li>
+          </ol>
+        </section>
+      </section>
+    </main>
+
+    <!-- Standalone Portal-Native Footer -->
+    <footer class="asmr-footer">
+      <div class="asmr-footer-sig">// ΦΩΝΗ · κένωσις · <span id="asmr-year"></span></div>
+      <div class="asmr-footer-links">
+        <a href="/">← INDEX</a>
+        <span class="asmr-sep">::</span>
+        <a href="https://x.com/Kit_KyoD" target="_blank" rel="noopener noreferrer">↗ X</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1400 @@
+/* ============================================================================
+ * Standalone /asmr/ Portal Page — Kenosis × AI Canvas Pointer Fields (v2)
+ * OLED Abyss (#050505) + Electric Amethyst (#a78bfa) + Warm Amber Chain (#fbbf24)
+ * ============================================================================ */
+
+:root {
+  --bg: #050505;
+  --card: #0d0d0d;
+  --surface: #141414;
+  --border: #222222;
+  --border-h: #444444;
+  --txt: #f0f0f0;
+  --sec: #888888;
+  --muted: #555555;
+  --accent: #a78bfa;
+  --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --disp: 'Space Grotesk', 'Inter', sans-serif;
+
+  --asmr-stage-bg: #070709;
+  --asmr-angry: #f87171;
+  --asmr-angry-bg: rgba(248, 113, 113, 0.12);
+  --asmr-angry-bd: rgba(248, 113, 113, 0.35);
+  --asmr-tease: #a78bfa;
+  --asmr-tease-bg: rgba(167, 139, 250, 0.13);
+  --asmr-tease-bd: rgba(167, 139, 250, 0.38);
+  --asmr-joy: #34d399;
+  --asmr-joy-bg: rgba(52, 211, 153, 0.12);
+  --asmr-joy-bd: rgba(52, 211, 153, 0.35);
+  --asmr-chain: #fbbf24;
+  --asmr-chain-bg: rgba(245, 158, 11, 0.13);
+  --asmr-chain-bd: rgba(245, 158, 11, 0.40);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color-scheme: dark;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.016) 1px, transparent 0);
+  background-size: 32px 32px;
+  color: var(--txt);
+  font-family: var(--mono);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* CRT Scanlines Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 4px);
+  mix-blend-mode: overlay;
+}
+
+/* Top Subtle Violet Radial Glow */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 0%, rgba(167, 139, 250, 0.09), transparent 60%);
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.25);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-h);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, text-shadow 150ms ease;
+}
+
+a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(167, 139, 250, 0.45);
+}
+
+button {
+  font-family: inherit;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+button:focus-visible,
+a:focus-visible,
+.asmr-quote-scroll:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.35);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* === Standalone Shell === */
+.asmr-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.asmr-main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+/* === Standalone Header (Portal-Native) === */
+.asmr-header {
+  margin-bottom: 28px;
+}
+
+.asmr-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.asmr-brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  text-shadow: 0 0 14px rgba(167, 139, 250, 0.35);
+  box-shadow: 0 0 16px rgba(167, 139, 250, 0.08);
+}
+
+.asmr-brand:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #121218;
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.28);
+}
+
+.asmr-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--sec);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 13px;
+}
+
+.asmr-back-link:hover {
+  color: #ffffff;
+  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(167, 139, 250, 0.09);
+  box-shadow: 0 0 16px rgba(167, 139, 250, 0.16);
+}
+
+.asmr-header-divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 16px;
+  background: repeating-linear-gradient(to right, var(--border), var(--border) 4px, transparent 0, transparent 10px);
+  opacity: 0.75;
+}
+
+/* === App Container & Hero === */
+.asmr-app {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.asmr-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.asmr-hero-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.asmr-title-group {
+  min-width: 0;
+}
+
+.asmr-kicker {
+  margin: 0 0 6px 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.asmr-heading {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: clamp(1.6rem, 3.8vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(167, 139, 250, 0.22);
+}
+
+.asmr-field-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.asmr-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--sec);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.asmr-chip-num {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.asmr-chip-btn:hover {
+  color: #ffffff;
+  border-color: var(--border-h);
+  background: #111116;
+}
+
+.asmr-chip-btn.is-active {
+  color: var(--accent);
+  border-color: rgba(167, 139, 250, 0.48);
+  background: rgba(167, 139, 250, 0.10);
+  box-shadow: 0 0 14px rgba(167, 139, 250, 0.16);
+}
+
+.asmr-chip-btn.is-active .asmr-chip-num {
+  color: var(--accent);
+}
+
+.asmr-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asmr-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.asmr-meta-chip strong {
+  color: var(--txt);
+  font-weight: 600;
+}
+
+/* === Now Playing Deck & 2D Pointer Field Stage === */
+.asmr-deck {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.asmr-deck.is-playing {
+  border-color: rgba(167, 139, 250, 0.42);
+  box-shadow: 0 0 28px rgba(167, 139, 250, 0.12);
+}
+
+.asmr-deck[data-register="angry"].is-playing {
+  border-color: rgba(248, 113, 113, 0.42);
+  box-shadow: 0 0 28px rgba(248, 113, 113, 0.10);
+}
+
+.asmr-deck[data-register="joy"].is-playing {
+  border-color: rgba(52, 211, 153, 0.42);
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.10);
+}
+
+.asmr-deck[data-register="chain"].is-playing {
+  border-color: rgba(245, 158, 11, 0.48);
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.12);
+}
+
+.asmr-stage {
+  position: relative;
+  background: var(--asmr-stage-bg);
+  border-bottom: 1px solid var(--border);
+  min-height: 278px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.asmr-field-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Lissajous Ghost Cursor (style-aicanvas-pointer-fields) */
+.asmr-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(167, 139, 250, 0.72);
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.45);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  will-change: transform;
+}
+
+.asmr-deck[data-register="chain"] .asmr-ghost {
+  border-color: rgba(251, 191, 36, 0.72);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.42);
+}
+
+.asmr-ghost::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.asmr-ghost.on {
+  opacity: 0.75;
+}
+
+.asmr-stage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(7, 7, 9, 0.76) 0%, rgba(7, 7, 9, 0.30) 45%, rgba(7, 7, 9, 0.88) 100%);
+}
+
+.asmr-stage-hud {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 18px;
+  min-height: 278px;
+}
+
+.asmr-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.asmr-now-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+}
+
+.asmr-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--muted);
+  display: inline-block;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.asmr-deck.is-playing .asmr-status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: asmrPulse 1.4s ease-in-out infinite;
+}
+
+.asmr-deck[data-register="angry"].is-playing .asmr-status-dot {
+  background: var(--asmr-angry);
+  box-shadow: 0 0 10px var(--asmr-angry);
+}
+
+.asmr-deck[data-register="joy"].is-playing .asmr-status-dot {
+  background: var(--asmr-joy);
+  box-shadow: 0 0 10px var(--asmr-joy);
+}
+
+.asmr-deck[data-register="chain"].is-playing .asmr-status-dot {
+  background: var(--asmr-chain);
+  box-shadow: 0 0 10px var(--asmr-chain);
+}
+
+@keyframes asmrPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.asmr-status-text {
+  color: var(--txt);
+  font-weight: 600;
+}
+
+.asmr-sep {
+  color: var(--border-h);
+}
+
+.asmr-track-counter {
+  color: var(--sec);
+  font-variant-numeric: tabular-nums;
+}
+
+.asmr-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(13, 13, 13, 0.88);
+  color: var(--sec);
+  line-height: 1.4;
+}
+
+.asmr-badge-reg[data-reg="angry"] {
+  color: var(--asmr-angry);
+  background: var(--asmr-angry-bg);
+  border-color: var(--asmr-angry-bd);
+}
+
+.asmr-badge-reg[data-reg="tease"] {
+  color: var(--asmr-tease);
+  background: var(--asmr-tease-bg);
+  border-color: var(--asmr-tease-bd);
+}
+
+.asmr-badge-reg[data-reg="joy"] {
+  color: var(--asmr-joy);
+  background: var(--asmr-joy-bg);
+  border-color: var(--asmr-joy-bd);
+}
+
+.asmr-badge-reg[data-reg="chain"] {
+  color: var(--asmr-chain);
+  background: var(--asmr-chain-bg);
+  border-color: var(--asmr-chain-bd);
+}
+
+.asmr-badge-lang {
+  color: var(--txt);
+  background: rgba(20, 20, 24, 0.88);
+  border-color: var(--border-h);
+}
+
+.asmr-badge-thread {
+  color: var(--asmr-chain);
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.34);
+}
+
+.asmr-badge-len {
+  color: var(--asmr-chain);
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.32);
+  font-size: 0.65rem;
+  padding: 1px 5px;
+}
+
+.asmr-pointer-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--sec);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(7, 7, 9, 0.78);
+}
+
+.asmr-pointer-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Quote / Multi-Tweet Scrollable Box */
+.asmr-quote-box {
+  background: rgba(11, 11, 15, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 14px 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asmr-deck[data-register="angry"] .asmr-quote-box {
+  border-left-color: var(--asmr-angry);
+}
+
+.asmr-deck[data-register="joy"] .asmr-quote-box {
+  border-left-color: var(--asmr-joy);
+}
+
+.asmr-deck[data-register="chain"] .asmr-quote-box {
+  border-left-color: var(--asmr-chain);
+}
+
+.asmr-chain-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(245, 158, 11, 0.25);
+}
+
+.asmr-chain-title {
+  font-family: var(--disp);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--asmr-chain);
+  letter-spacing: 0.01em;
+}
+
+.asmr-chain-arc {
+  font-size: 0.7rem;
+  color: var(--sec);
+  letter-spacing: 0.04em;
+}
+
+.asmr-quote-scroll {
+  max-height: 176px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c34 transparent;
+}
+
+.asmr-quote-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.asmr-quote-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.asmr-quote-scroll::-webkit-scrollbar-thumb {
+  background: #2e2e36;
+  border-radius: 3px;
+}
+.asmr-quote-scroll::-webkit-scrollbar-thumb:hover {
+  background: #484856;
+}
+
+.asmr-quote-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #f4f4f8;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.asmr-chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asmr-chain-part {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: #ececf2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.asmr-chain-part:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.asmr-chain-idx {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--asmr-chain);
+  margin-right: 7px;
+  letter-spacing: 0.04em;
+}
+
+.asmr-quote-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.asmr-clip-id {
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.asmr-x-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.asmr-x-link:hover {
+  color: #ffffff;
+  border-color: var(--accent);
+  background: rgba(167, 139, 250, 0.16);
+}
+
+/* Real-time Spectrum Strip */
+.asmr-spectrum-wrap {
+  position: relative;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(5, 5, 7, 0.82);
+  overflow: hidden;
+}
+
+.asmr-spectrum-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.asmr-spectrum-label {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: rgba(240, 240, 240, 0.42);
+  font-variant-numeric: tabular-nums;
+}
+
+/* === Controls Panel === */
+.asmr-controls-panel {
+  padding: 16px 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--card);
+}
+
+.asmr-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.asmr-time {
+  font-size: 0.76rem;
+  color: var(--sec);
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: center;
+}
+
+.asmr-seek-track {
+  position: relative;
+  flex: 1;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.asmr-seek-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: #1d1d22;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.asmr-seek-fill {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7c3aed, var(--accent));
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.45);
+  pointer-events: none;
+}
+
+.asmr-deck[data-register="chain"] .asmr-seek-fill {
+  background: linear-gradient(90deg, #d97706, var(--asmr-chain));
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+
+.asmr-seek-input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 22px;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.asmr-seek-input:focus-visible,
+.asmr-volume-input:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.asmr-seek-input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+
+.asmr-seek-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 3px;
+  background: #ffffff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.65);
+}
+
+.asmr-seek-input::-moz-range-track {
+  height: 4px;
+  background: transparent;
+}
+
+.asmr-seek-input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #ffffff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.65);
+}
+
+.asmr-transport-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.asmr-transport-primary,
+.asmr-transport-secondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asmr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--txt);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.asmr-btn:hover {
+  border-color: var(--border-h);
+  background: #1a1a22;
+  color: #ffffff;
+}
+
+.asmr-btn-play {
+  min-width: 98px;
+  color: #ffffff;
+  background: rgba(167, 139, 250, 0.16);
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 0 16px rgba(167, 139, 250, 0.18);
+  font-weight: 600;
+}
+
+.asmr-btn-play:hover {
+  background: rgba(167, 139, 250, 0.25);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px rgba(167, 139, 250, 0.32);
+}
+
+.asmr-btn-compact {
+  font-size: 0.73rem;
+  padding: 6px 10px;
+  color: var(--sec);
+}
+
+.asmr-btn-compact strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.asmr-volume-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asmr-volume-input {
+  width: 82px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+  background: transparent;
+}
+
+.asmr-shortcuts-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+
+.asmr-shortcuts-strip kbd {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--sec);
+  background: #09090c;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-right: 3px;
+}
+
+/* === Filter Command Bar === */
+.asmr-filters {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asmr-filter-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--sec);
+  overflow-x: auto;
+}
+
+.asmr-cmd-prompt {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.asmr-filter-cmd code {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--sec);
+}
+
+.asmr-filter-groups {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.asmr-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.asmr-filter-caption {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.asmr-filter-btn {
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: var(--sec);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.asmr-filter-btn .asmr-count {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.asmr-filter-btn:hover {
+  color: #ffffff;
+  border-color: var(--border-h);
+}
+
+.asmr-filter-btn.is-active {
+  color: var(--accent);
+  background: rgba(167, 139, 250, 0.12);
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.14);
+}
+
+.asmr-filter-btn.is-active .asmr-count {
+  color: var(--accent);
+}
+
+.asmr-filter-btn[data-filter-reg="angry"].is-active {
+  color: var(--asmr-angry);
+  background: var(--asmr-angry-bg);
+  border-color: var(--asmr-angry-bd);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.14);
+}
+.asmr-filter-btn[data-filter-reg="angry"].is-active .asmr-count {
+  color: var(--asmr-angry);
+}
+
+.asmr-filter-btn[data-filter-reg="joy"].is-active {
+  color: var(--asmr-joy);
+  background: var(--asmr-joy-bg);
+  border-color: var(--asmr-joy-bd);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.14);
+}
+.asmr-filter-btn[data-filter-reg="joy"].is-active .asmr-count {
+  color: var(--asmr-joy);
+}
+
+.asmr-filter-btn[data-filter-reg="chain"].is-active {
+  color: var(--asmr-chain);
+  background: var(--asmr-chain-bg);
+  border-color: var(--asmr-chain-bd);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.16);
+}
+.asmr-filter-btn[data-filter-reg="chain"].is-active .asmr-count {
+  color: var(--asmr-chain);
+}
+
+/* === Tracklist Matrix === */
+.asmr-tracklist-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asmr-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asmr-section-title {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--sec);
+}
+
+.asmr-section-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.asmr-tracklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.asmr-track-placeholder {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 20px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.asmr-track-item {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.asmr-track-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 16px 26px 66px 38px minmax(0, 1fr) 48px 30px;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-size: 0.82rem;
+  color: var(--txt);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 14px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.asmr-track-btn:hover {
+  border-color: var(--border-h);
+  background: #101016;
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.08);
+}
+
+.asmr-track-chevron {
+  color: var(--muted);
+  font-weight: 700;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms ease;
+}
+
+.asmr-track-btn:hover .asmr-track-chevron,
+.asmr-track-btn.is-active .asmr-track-chevron {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.asmr-track-btn[data-reg="chain"].is-active .asmr-track-chevron {
+  color: var(--asmr-chain);
+}
+
+.asmr-track-num {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.asmr-track-excerpt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #dddddd;
+}
+
+.asmr-track-title-tag {
+  color: var(--asmr-chain);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.asmr-track-dur {
+  font-size: 0.74rem;
+  color: var(--sec);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.asmr-track-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  min-height: 14px;
+}
+
+.asmr-track-btn.is-active {
+  border-color: rgba(167, 139, 250, 0.52);
+  background: rgba(167, 139, 250, 0.08);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.14);
+}
+
+.asmr-track-btn[data-reg="chain"].is-active {
+  border-color: rgba(245, 158, 11, 0.52);
+  background: rgba(245, 158, 11, 0.08);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.14);
+}
+
+.asmr-track-btn.is-active .asmr-track-num,
+.asmr-track-btn.is-active .asmr-track-state {
+  color: var(--accent);
+}
+
+.asmr-track-btn[data-reg="chain"].is-active .asmr-track-num,
+.asmr-track-btn[data-reg="chain"].is-active .asmr-track-state {
+  color: var(--asmr-chain);
+}
+
+.asmr-track-btn.is-active .asmr-track-excerpt {
+  color: #ffffff;
+}
+
+.asmr-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.asmr-eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 1px;
+  animation: asmrEq 0.75s ease-in-out infinite alternate;
+}
+
+.asmr-eq i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.asmr-eq i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes asmrEq {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+
+/* === Standalone Footer (Portal-Native) === */
+.asmr-footer {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.asmr-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.12em;
+}
+
+.asmr-footer-links a {
+  color: var(--sec);
+}
+
+.asmr-footer-links a:hover {
+  color: var(--accent);
+}
+
+/* === Responsive Breakpoint (684px) === */
+@media (max-width: 684px) {
+  .asmr-shell {
+    padding: 20px 16px 48px;
+  }
+
+  .asmr-brand {
+    font-size: 0.84rem;
+    padding: 6px 10px;
+  }
+
+  .asmr-back-link {
+    font-size: 0.74rem;
+    padding: 6px 10px;
+  }
+
+  .asmr-stage-hud {
+    padding: 16px 14px 14px;
+    gap: 14px;
+  }
+
+  .asmr-controls-panel {
+    padding: 14px;
+  }
+
+  .asmr-quote-scroll {
+    max-height: 158px;
+  }
+
+  .asmr-quote-text,
+  .asmr-chain-part {
+    font-size: 0.84rem;
+  }
+
+  .asmr-transport-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .asmr-transport-primary {
+    justify-content: space-between;
+  }
+
+  .asmr-transport-primary .asmr-btn {
+    flex: 1;
+  }
+
+  .asmr-transport-secondary {
+    justify-content: space-between;
+  }
+
+  .asmr-volume-group {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .asmr-volume-input {
+    width: 96px;
+  }
+
+  .asmr-track-btn {
+    grid-template-columns: 14px 22px 58px 34px minmax(0, 1fr) 40px;
+    gap: 7px;
+    padding: 10px 10px;
+    font-size: 0.77rem;
+  }
+
+  .asmr-track-state {
+    display: none;
+  }
+
+  .asmr-shortcuts-strip {
+    display: none;
+  }
+
+  .asmr-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asmr-deck.is-playing .asmr-status-dot,
+  .asmr-eq i {
+    animation: none;
+  }
+  .asmr-ghost {
+    display: none;
+  }
+}
