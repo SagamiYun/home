@@ -60,6 +60,7 @@
     tease: [167, 139, 250],
     joy: [52, 211, 153],
     chain: [251, 191, 36],
+    jensen: [163, 230, 53],
   };
 
   var RATES = [0.85, 1.0, 1.15];
@@ -264,7 +265,7 @@
         var author = app.getAttribute('data-author') || 'Kit Kyo';
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.is_chain
-            ? '#' + pad2(track.index) + ' [CHAIN/' + track.tweet_count + 'T] ' + (track.title || track.id)
+            ? '#' + pad2(track.index) + ' [' + track.register.toUpperCase() + '/' + track.tweet_count + 'T] ' + (track.title || track.id)
             : '#' + pad2(track.index) + ' [' + track.register.toUpperCase() + '/' + track.lang.toUpperCase() + ']',
           artist: author,
           album: author + ' の ASMR',
@@ -918,7 +919,7 @@
       var allCnt = app.querySelector('[data-count-reg="all"]');
       if (allCnt) allCnt.textContent = '(' + state.tracks.length + ')';
       if (data.counts && data.counts.register) {
-        ['angry', 'tease', 'joy', 'chain'].forEach(function (k) {
+        ['angry', 'tease', 'joy', 'chain', 'jensen'].forEach(function (k) {
           var el = app.querySelector('[data-count-reg="' + k + '"]');
           if (el && typeof data.counts.register[k] === 'number') {
             el.textContent = '(' + data.counts.register[k] + ')';

@@ -4,17 +4,18 @@
   "voice": "Myself (IVC)",
   "model": "eleven_v4_turbo",
   "format": "MP3 128 kbps mono 44.1 kHz",
-  "clip_count": 16,
-  "total_duration_s": 244.91,
+  "clip_count": 22,
+  "total_duration_s": 391.21,
   "counts": {
     "register": {
       "angry": 6,
       "tease": 4,
       "joy": 3,
-      "chain": 3
+      "chain": 3,
+      "jensen": 6
     },
     "lang": {
-      "en": 10,
+      "en": 16,
       "zh": 6
     }
   },
@@ -366,6 +367,225 @@
       "excerpt": "I really can't imagine why I could fall for a woman like that. Her man even calls me a rat, but he doesn't even dare to reveal his age. When we argue, he hides behind her. All he ever does is repeat himself like a broken record and stutter.",
       "duration_s": 75.76,
       "size_bytes": 1213379
+    },
+    {
+      "index": 17,
+      "id": "jensen_joke_01_huangdog-whois-actor",
+      "title": "Huang Dog, Who Is Jensen & Acting",
+      "file": "jensen_joke_01_huangdog-whois-actor.mp3",
+      "mime": "audio/mpeg",
+      "register": "jensen",
+      "lang": "en",
+      "is_chain": true,
+      "tweet_count": 5,
+      "time_label": "09-17 → 10-13",
+      "arc": "chuckles → sarcasm → calm → sigh → laugh",
+      "tweet_id": "2100603191352344743",
+      "url": "https://x.com/Kit_KyoD/status/2100603191352344743",
+      "tweets": [
+        {
+          "part": 1,
+          "total": 5,
+          "tweet_id": "2100603191352344743",
+          "url": "https://x.com/Kit_KyoD/status/2100603191352344743",
+          "text": "@nvidia @JensenHuang If Jensen Huang stays away from Trump, I won't call him \"Huang Dog\" anymore; I'll call him \"Old Huang.\""
+        },
+        {
+          "part": 2,
+          "total": 5,
+          "tweet_id": "2104515853580673372",
+          "url": "https://x.com/i/status/2104515853580673372",
+          "text": "Who is Jensen Huang? Why is he always trying to get attention? I find all these collaborations annoying."
+        },
+        {
+          "part": 3,
+          "total": 5,
+          "tweet_id": "2105495653157851269",
+          "url": "https://x.com/Kit_KyoD/status/2105495653157851269",
+          "text": "While Silicon Valley is still buzzing with \"Who is Jensen Huang?\", we should be confirming who the true SOTA model is."
+        },
+        {
+          "part": 4,
+          "total": 5,
+          "tweet_id": "2107152144310894689",
+          "url": "https://x.com/Kit_KyoD/status/2107152144310894689",
+          "text": "I think Jensen Huang's acting skills are far superior to mine.🤫I'm just a mediocre actor.🤷"
+        },
+        {
+          "part": 5,
+          "total": 5,
+          "tweet_id": "2110006322066559434",
+          "url": "https://x.com/Kit_KyoD/status/2110006322066559434",
+          "text": "It's obvious that this dragon is extremely weak; it hasn't killed me yet.🤣🤣🤣Don't guess too much, Jensen Huang is not this evil dragon."
+        }
+      ],
+      "text": "[1/5] @nvidia @JensenHuang If Jensen Huang stays away from Trump, I won't call him \"Huang Dog\" anymore; I'll call him \"Old Huang.\"\n\n[2/5] Who is Jensen Huang? Why is he always trying to get attention? I find all these collaborations annoying.\n\n[3/5] While Silicon Valley is still buzzing with \"Who is Jensen Huang?\", we should be confirming who the true SOTA model is.\n\n[4/5] I think Jensen Huang's acting skills are far superior to mine.🤫I'm just a mediocre actor.🤷\n\n[5/5] It's obvious that this dragon is extremely weak; it hasn't killed me yet.🤣🤣🤣Don't guess too much, Jensen Huang is not this evil dragon.",
+      "excerpt": "If Jensen Huang stays away from Trump, I won't call him \"Huang Dog\" anymore; I'll call him \"Old Huang.\"",
+      "duration_s": 38.24,
+      "size_bytes": 612772
+    },
+    {
+      "index": 18,
+      "id": "jensen_joke_02_arrogant-dance-scapegoat",
+      "title": "Arrogance, Dance & Scapegoat",
+      "file": "jensen_joke_02_arrogant-dance-scapegoat.mp3",
+      "mime": "audio/mpeg",
+      "register": "jensen",
+      "lang": "en",
+      "is_chain": true,
+      "tweet_count": 3,
+      "time_label": "11-03 → 11-15",
+      "arc": "calm → sarcasm → sigh",
+      "tweet_id": "2117762926736285942",
+      "url": "https://x.com/Kit_KyoD/status/2117762926736285942",
+      "tweets": [
+        {
+          "part": 1,
+          "total": 3,
+          "tweet_id": "2117762926736285942",
+          "url": "https://x.com/Kit_KyoD/status/2117762926736285942",
+          "text": "Of course I want to maintain good relationships with all hardware manufacturers. As for Jensen Huang, he's already learned his lesson about being too arrogant.🤷"
+        },
+        {
+          "part": 2,
+          "total": 3,
+          "tweet_id": "2119549187641778192",
+          "url": "https://x.com/Kit_KyoD/status/2119549187641778192",
+          "text": "I don't care about Nvidia's Jensen Huang, because I predicted it long ago. Also, please don't call yourself a winner in life and then dance to mock others."
+        },
+        {
+          "part": 3,
+          "total": 3,
+          "tweet_id": "2122091779780698382",
+          "url": "https://x.com/Kit_KyoD/status/2122091779780698382",
+          "text": "Jensen Huang was made a scapegoat. Didn't he feel any anger? If he doesn't put up any resistance, his business empire will be dismantled, and he will be sent to prison."
+        }
+      ],
+      "text": "[1/3] Of course I want to maintain good relationships with all hardware manufacturers. As for Jensen Huang, he's already learned his lesson about being too arrogant.🤷\n\n[2/3] I don't care about Nvidia's Jensen Huang, because I predicted it long ago. Also, please don't call yourself a winner in life and then dance to mock others.\n\n[3/3] Jensen Huang was made a scapegoat. Didn't he feel any anger? If he doesn't put up any resistance, his business empire will be dismantled, and he will be sent to prison.",
+      "excerpt": "Of course I want to maintain good relationships with all hardware manufacturers. As for Jensen Huang, he's already learned his lesson about being too arrogant.🤷",
+      "duration_s": 29.28,
+      "size_bytes": 469412
+    },
+    {
+      "index": 19,
+      "id": "jensen_joke_03_huawei-farce-chain",
+      "title": "Huawei Chip Threat Farce",
+      "file": "jensen_joke_03_huawei-farce-chain.mp3",
+      "mime": "audio/mpeg",
+      "register": "jensen",
+      "lang": "en",
+      "is_chain": true,
+      "tweet_count": 2,
+      "time_label": "11-09 22:56",
+      "arc": "laugh → sarcasm → chuckles",
+      "tweet_id": "2119927049540489284",
+      "url": "https://x.com/Kit_KyoD/status/2119927049540489284",
+      "tweets": [
+        {
+          "part": 1,
+          "total": 2,
+          "tweet_id": "2119927049540489284",
+          "url": "https://x.com/Kit_KyoD/status/2119927049540489284",
+          "text": "Looking back at how Nvidia's Jensen Huang fanned the flames of the Huawei chip threat theory in the US government, I can't help but laugh. Are their own domestic rivals no match for them? Their greed for the Chinese market is unimaginable."
+        },
+        {
+          "part": 2,
+          "total": 2,
+          "tweet_id": "2119927052082270620",
+          "url": "https://x.com/Kit_KyoD/status/2119927052082270620",
+          "text": "Fortunately, the blond-haired president in the White House is rather clueless and lacks common sense, and with the internal traitor on Liangzi's side, we've witnessed this farcical spectacle."
+        }
+      ],
+      "text": "[1/2] Looking back at how Nvidia's Jensen Huang fanned the flames of the Huawei chip threat theory in the US government, I can't help but laugh. Are their own domestic rivals no match for them? Their greed for the Chinese market is unimaginable.\n\n[2/2] Fortunately, the blond-haired president in the White House is rather clueless and lacks common sense, and with the internal traitor on Liangzi's side, we've witnessed this farcical spectacle.",
+      "excerpt": "Looking back at how Nvidia's Jensen Huang fanned the flames of the Huawei chip threat theory in the US government, I can't help but laugh.",
+      "duration_s": 26.24,
+      "size_bytes": 420928
+    },
+    {
+      "index": 20,
+      "id": "jensen_joke_04_greedy-values-chain",
+      "title": "Skewed Values & Post-AI Era",
+      "file": "jensen_joke_04_greedy-values-chain.mp3",
+      "mime": "audio/mpeg",
+      "register": "jensen",
+      "lang": "en",
+      "is_chain": true,
+      "tweet_count": 2,
+      "time_label": "11-12 23:47",
+      "arc": "sigh → sarcasm → calm",
+      "tweet_id": "2121027094008533034",
+      "url": "https://x.com/Kit_KyoD/status/2121027094008533034",
+      "tweets": [
+        {
+          "part": 1,
+          "total": 2,
+          "tweet_id": "2121027094008533034",
+          "url": "https://x.com/Kit_KyoD/status/2121027094008533034",
+          "text": "Let me reiterate, I don't want to mention Nvidia's Jensen Huang. He's a great man, but his core values seem somewhat skewed; he's a bit too greedy. This is terrifying in the post-AI era and the future AGI era."
+        },
+        {
+          "part": 2,
+          "total": 2,
+          "tweet_id": "2121027096101462319",
+          "url": "https://x.com/Kit_KyoD/status/2121027096101462319",
+          "text": "The widespread adoption of AI should be affordable, equitable, and mutually beneficial for all people, not for accumulating wealth."
+        }
+      ],
+      "text": "[1/2] Let me reiterate, I don't want to mention Nvidia's Jensen Huang. He's a great man, but his core values seem somewhat skewed; he's a bit too greedy. This is terrifying in the post-AI era and the future AGI era.\n\n[2/2] The widespread adoption of AI should be affordable, equitable, and mutually beneficial for all people, not for accumulating wealth.",
+      "excerpt": "Let me reiterate, I don't want to mention Nvidia's Jensen Huang. He's a great man, but his core values seem somewhat skewed; he's a bit too greedy.",
+      "duration_s": 23.42,
+      "size_bytes": 375789
+    },
+    {
+      "index": 21,
+      "id": "jensen_joke_05_winner-surgery",
+      "file": "jensen_joke_05_winner-surgery.mp3",
+      "mime": "audio/mpeg",
+      "register": "jensen",
+      "lang": "en",
+      "is_chain": false,
+      "tweet_count": 1,
+      "tweet_id": "2111762443114545642",
+      "url": "https://x.com/Kit_KyoD/status/2111762443114545642",
+      "text": "My standard for judging a winner in life has always been having three penises, each over 30 centimeters long. I think Jensen Huang could have surgery and become a true winner in life.",
+      "excerpt": "My standard for judging a winner in life has always been having three penises, each over 30 centimeters long. I think Jensen Huang could have surgery and become a true winner in life.",
+      "duration_s": 11.44,
+      "size_bytes": 184364
+    },
+    {
+      "index": 22,
+      "id": "jensen_joke_06_playmate-olddeng",
+      "title": "Bay Area Playmate & Old Deng",
+      "file": "jensen_joke_06_playmate-olddeng.mp3",
+      "mime": "audio/mpeg",
+      "register": "jensen",
+      "lang": "en",
+      "is_chain": true,
+      "tweet_count": 2,
+      "time_label": "10-15 → 10-17",
+      "arc": "laugh → sigh → chuckles",
+      "tweet_id": "2110690298368008506",
+      "url": "https://x.com/Kit_KyoD/status/2110690298368008506",
+      "tweets": [
+        {
+          "part": 1,
+          "total": 2,
+          "tweet_id": "2110690298368008506",
+          "url": "https://x.com/Kit_KyoD/status/2110690298368008506",
+          "text": "In our spare time, let's enjoy the new short play created by the Bay Area's \"butthole\" prince. Not bad, it seems Jensen Huang has found me a playmate.🤣🤣🤣"
+        },
+        {
+          "part": 2,
+          "total": 2,
+          "tweet_id": "2111439366807843030",
+          "url": "https://x.com/Kit_KyoD/status/2111439366807843030",
+          "text": "\"He was once my intern, he will always be my intern...\" — This old Deng. 😅😅😅"
+        }
+      ],
+      "text": "[1/2] In our spare time, let's enjoy the new short play created by the Bay Area's \"butthole\" prince. Not bad, it seems Jensen Huang has found me a playmate.🤣🤣🤣\n\n[2/2] \"He was once my intern, he will always be my intern...\" — This old Deng. 😅😅😅",
+      "excerpt": "In our spare time, let's enjoy the new short play created by the Bay Area's \"butthole\" prince. Not bad, it seems Jensen Huang has found me a playmate.🤣🤣🤣",
+      "duration_s": 17.68,
+      "size_bytes": 283838
     }
   ]
 }

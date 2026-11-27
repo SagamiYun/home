@@ -29,6 +29,9 @@
   --asmr-chain: #fbbf24;
   --asmr-chain-bg: rgba(245, 158, 11, 0.13);
   --asmr-chain-bd: rgba(245, 158, 11, 0.40);
+  --asmr-jensen: #a3e635;
+  --asmr-jensen-bg: rgba(163, 230, 53, 0.11);
+  --asmr-jensen-bd: rgba(163, 230, 53, 0.38);
 }
 
 *,
@@ -392,6 +395,11 @@ a:focus-visible,
   box-shadow: 0 0 28px rgba(245, 158, 11, 0.12);
 }
 
+.asmr-deck[data-register="jensen"].is-playing {
+  border-color: rgba(163, 230, 53, 0.46);
+  box-shadow: 0 0 28px rgba(163, 230, 53, 0.12);
+}
+
 .asmr-stage {
   position: relative;
   background: var(--asmr-stage-bg);
@@ -433,6 +441,11 @@ a:focus-visible,
 .asmr-deck[data-register="chain"] .asmr-ghost {
   border-color: rgba(251, 191, 36, 0.72);
   box-shadow: 0 0 18px rgba(245, 158, 11, 0.42);
+}
+
+.asmr-deck[data-register="jensen"] .asmr-ghost {
+  border-color: rgba(163, 230, 53, 0.72);
+  box-shadow: 0 0 18px rgba(163, 230, 53, 0.40);
 }
 
 .asmr-ghost::after {
@@ -518,6 +531,11 @@ a:focus-visible,
   box-shadow: 0 0 10px var(--asmr-chain);
 }
 
+.asmr-deck[data-register="jensen"].is-playing .asmr-status-dot {
+  background: var(--asmr-jensen);
+  box-shadow: 0 0 10px var(--asmr-jensen);
+}
+
 @keyframes asmrPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
@@ -577,6 +595,12 @@ a:focus-visible,
   border-color: var(--asmr-chain-bd);
 }
 
+.asmr-badge-reg[data-reg="jensen"] {
+  color: var(--asmr-jensen);
+  background: var(--asmr-jensen-bg);
+  border-color: var(--asmr-jensen-bd);
+}
+
 .asmr-badge-lang {
   color: var(--txt);
   background: rgba(20, 20, 24, 0.88);
@@ -589,12 +613,24 @@ a:focus-visible,
   border-color: rgba(245, 158, 11, 0.34);
 }
 
+.asmr-deck[data-register="jensen"] .asmr-badge-thread {
+  color: var(--asmr-jensen);
+  background: rgba(163, 230, 53, 0.08);
+  border-color: rgba(163, 230, 53, 0.34);
+}
+
 .asmr-badge-len {
   color: var(--asmr-chain);
   background: rgba(245, 158, 11, 0.08);
   border-color: rgba(245, 158, 11, 0.32);
   font-size: 0.65rem;
   padding: 1px 5px;
+}
+
+.asmr-track-btn[data-reg="jensen"] .asmr-badge-len {
+  color: var(--asmr-jensen);
+  background: rgba(163, 230, 53, 0.08);
+  border-color: rgba(163, 230, 53, 0.32);
 }
 
 .asmr-pointer-hud {
@@ -642,6 +678,10 @@ a:focus-visible,
   border-left-color: var(--asmr-chain);
 }
 
+.asmr-deck[data-register="jensen"] .asmr-quote-box {
+  border-left-color: var(--asmr-jensen);
+}
+
 .asmr-chain-head {
   display: flex;
   align-items: baseline;
@@ -652,12 +692,21 @@ a:focus-visible,
   border-bottom: 1px dashed rgba(245, 158, 11, 0.25);
 }
 
+.asmr-deck[data-register="jensen"] .asmr-chain-head {
+  border-bottom-color: rgba(163, 230, 53, 0.25);
+}
+
 .asmr-chain-title {
   font-family: var(--disp);
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--asmr-chain);
   letter-spacing: 0.01em;
+}
+
+.asmr-deck[data-register="jensen"] .asmr-chain-title,
+.asmr-deck[data-register="jensen"] .asmr-chain-idx {
+  color: var(--asmr-jensen);
 }
 
 .asmr-chain-arc {
@@ -849,6 +898,11 @@ a:focus-visible,
 .asmr-deck[data-register="chain"] .asmr-seek-fill {
   background: linear-gradient(90deg, #d97706, var(--asmr-chain));
   box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+
+.asmr-deck[data-register="jensen"] .asmr-seek-fill {
+  background: linear-gradient(90deg, #65a30d, var(--asmr-jensen));
+  box-shadow: 0 0 10px rgba(163, 230, 53, 0.42);
 }
 
 .asmr-seek-input {
@@ -1161,6 +1215,16 @@ a:focus-visible,
   color: var(--asmr-chain);
 }
 
+.asmr-filter-btn[data-filter-reg="jensen"].is-active {
+  color: var(--asmr-jensen);
+  background: var(--asmr-jensen-bg);
+  border-color: var(--asmr-jensen-bd);
+  box-shadow: 0 0 12px rgba(163, 230, 53, 0.16);
+}
+.asmr-filter-btn[data-filter-reg="jensen"].is-active .asmr-count {
+  color: var(--asmr-jensen);
+}
+
 /* === Tracklist Matrix === */
 .asmr-tracklist-section {
   display: flex;
@@ -1218,7 +1282,7 @@ a:focus-visible,
 .asmr-track-btn {
   width: 100%;
   display: grid;
-  grid-template-columns: 16px 26px 66px 38px minmax(0, 1fr) 48px 30px;
+  grid-template-columns: 16px 26px 72px 38px minmax(0, 1fr) 48px 30px;
   align-items: center;
   gap: 10px;
   text-align: left;
@@ -1254,6 +1318,10 @@ a:focus-visible,
   color: var(--asmr-chain);
 }
 
+.asmr-track-btn[data-reg="jensen"].is-active .asmr-track-chevron {
+  color: var(--asmr-jensen);
+}
+
 .asmr-track-num {
   color: var(--muted);
   font-size: 0.74rem;
@@ -1272,6 +1340,10 @@ a:focus-visible,
   color: var(--asmr-chain);
   font-weight: 600;
   margin-right: 6px;
+}
+
+.asmr-track-btn[data-reg="jensen"] .asmr-track-title-tag {
+  color: var(--asmr-jensen);
 }
 
 .asmr-track-dur {
@@ -1303,6 +1375,12 @@ a:focus-visible,
   box-shadow: 0 0 20px rgba(245, 158, 11, 0.14);
 }
 
+.asmr-track-btn[data-reg="jensen"].is-active {
+  border-color: rgba(163, 230, 53, 0.48);
+  background: rgba(163, 230, 53, 0.08);
+  box-shadow: 0 0 20px rgba(163, 230, 53, 0.14);
+}
+
 .asmr-track-btn.is-active .asmr-track-num,
 .asmr-track-btn.is-active .asmr-track-state {
   color: var(--accent);
@@ -1311,6 +1389,11 @@ a:focus-visible,
 .asmr-track-btn[data-reg="chain"].is-active .asmr-track-num,
 .asmr-track-btn[data-reg="chain"].is-active .asmr-track-state {
   color: var(--asmr-chain);
+}
+
+.asmr-track-btn[data-reg="jensen"].is-active .asmr-track-num,
+.asmr-track-btn[data-reg="jensen"].is-active .asmr-track-state {
+  color: var(--asmr-jensen);
 }
 
 .asmr-track-btn.is-active .asmr-track-excerpt {
@@ -1441,7 +1524,7 @@ a:focus-visible,
   }
 
   .asmr-track-btn {
-    grid-template-columns: 14px 22px 58px 34px minmax(0, 1fr) 40px;
+    grid-template-columns: 14px 22px 64px 34px minmax(0, 1fr) 40px;
     gap: 7px;
     padding: 10px 10px;
     font-size: 0.77rem;
